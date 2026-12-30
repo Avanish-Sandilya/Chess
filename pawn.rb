@@ -1,7 +1,7 @@
 require_relative 'piece'
 
-PAWN_MOVES_WHITE = [[0, 1], [1, 1], [1, -1]]
-PAWN_MOVES_BLACK = [[0, -1], [-1, -1], [-1, 1]]
+PAWN_MOVES_BLACK = [[1, 0], [1, 1], [1, -1]]
+PAWN_MOVES_WHITE = [[-1, 0], [-1, -1], [-1, 1]]
 class Pawn < Piece
   def initialize(name, color, position)
     super(name, color, position)
@@ -10,9 +10,9 @@ class Pawn < Piece
   def possible_moves
     row, col = @current_position
 
-    moves = if @color == 'w'
+    moves = if @color == 'white'
               PAWN_MOVES_WHITE
-            elsif @color == 'b'
+            elsif @color == 'black'
               PAWN_MOVES_BLACK
             else
               raise ArgumentError, 'Invalid pawn colour'
@@ -29,12 +29,9 @@ class Pawn < Piece
     dr = end_position[0] - start_position[0]
     dc = end_position[1] - start_position[1]
 
-    # Forward movement: destination must be empty
-    if dc == 0
+    if dc == 0 && dr != 0
       target.nil?
-
-    # Diagonal movement: destination must contain an opponent's piece
-    elsif dc.abs == 1
+    elsif dc.abs == 1 && dr.abs == 1
       !target.nil? && target.color != @color
     else
       false

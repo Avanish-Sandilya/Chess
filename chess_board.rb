@@ -73,4 +73,41 @@ class ChessBoard
       puts '  -----------------------------------------'
     end
   end
+
+  def move_piece
+    puts "Enter the piece's current row"
+    start_row = gets.chomp.to_i
+
+    puts "Enter the piece's current column"
+    start_col = gets.chomp.to_i
+
+    puts "Enter the piece's destination row"
+    end_row = gets.chomp.to_i
+
+    puts "Enter the piece's destination column"
+    end_col = gets.chomp.to_i
+
+    if @board[start_row][start_col].nil?
+      puts 'No piece at the square'
+      print_board
+    else
+      piece = @board[start_row][start_col]
+      start_position = [start_row, start_col]
+      end_position = [end_row, end_col]
+
+      if piece.possible_moves.include?(end_position)
+        if piece.path_clear?(start_position, end_position, @board)
+          @board[end_row][end_col] = piece
+          @board[start_row][start_col] = nil
+          piece.current_position = end_position
+
+          print_board
+        else
+          puts 'Path is blocked or destination is occupied by your own piece.'
+        end
+      else
+        puts 'Invalid movement for this piece.'
+      end
+    end
+  end
 end
